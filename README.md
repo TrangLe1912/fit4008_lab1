@@ -24,13 +24,15 @@ Trước khi bắt đầu, đọc [tổng quan và quy tắc lớp](docs/01-over
 
 ## Tải repo
 
-**Cách 1.** **Code → Download ZIP**, giải nén, rồi trong VS Code chọn **File → Open Folder** và mở thư mục vừa giải nén.
+**Lab00:** sinh viên clone [repo hướng dẫn cài đặt](https://github.com/TrangLe1912/fit4008_lab0_set_up) để chuẩn bị môi trường.
 
-**Cách 2** (đã có Git từ Lab00):
+**Lab01:** giảng viên phát repo qua **GitHub Organization của lớp**. Sinh viên nhận và làm bài trên repo được cấp cho nhóm.
 
-```powershell
-git clone https://github.com/TrangLe1912/fit4008_lab1.git
-```
+1. Mở link nhận Lab01 do giảng viên cung cấp và đăng nhập đúng tài khoản GitHub dùng cho học phần.
+2. Truy cập repo của nhóm trong GitHub Organization của lớp; kiểm tra đúng nhóm và quyền truy cập.
+3. Trong repo được cấp, chọn **Code → Download ZIP**, giải nén, rồi trong VS Code chọn **File → Open Folder** để mở thư mục lab. Nếu dùng Git, sao chép URL của **repo được cấp cho nhóm** để clone.
+
+Link nhận bài sẽ được giảng viên thông báo khi phát Lab01.
 
 ## Cấu trúc
 
