@@ -2,7 +2,7 @@
 
 Học phần **FIT4008 – Hệ quản trị cơ sở dữ liệu** · Buổi 1 · v1.1
 
-Dành cho lớp **CNTT 19-03** và **KHMT-HTTT 19-01**. Thảo luận theo nhóm 3 người (Operator, Verifier, Scribe), **thực hành và nộp bài cá nhân: mỗi sinh viên một repo**. Mỗi người tự chạy SQL trên máy mình, ghi minh chứng và push bài lên repo riêng được cấp.
+Dành cho lớp **CNTT 19-03** và **KHMT-HTTT 19-01**. Thảo luận theo nhóm 2-4 người (Operator, Verifier, Scribe), **thực hành và nộp bài cá nhân: mỗi sinh viên một repo**. Mỗi người tự chạy SQL trên máy mình, ghi minh chứng và push bài lên repo riêng được cấp.
 
 Lab01 bắt đầu từ môi trường đã **ENVIRONMENT READY** ở [Lab00](https://github.com/TrangLe1912/fit4008_lab0_set_up). Bạn sẽ dựng CSDL `EventPassDB_Core` – hệ thống bán vé concert dùng suốt học phần – rồi điều tra sự cố "tăng giá VIP suất 4 nhưng tăng nhầm cả hệ thống" và viết lại thao tác cập nhật an toàn.
 
