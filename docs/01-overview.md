@@ -28,6 +28,8 @@ VS Code (MSSQL) ──localhost──► SQL Server 2022 ──► EventPassDB_C
 
 Các vai hỗ trợ **thảo luận và kiểm tra chéo trên lớp**, không chia nhiệm vụ nộp bài giữa ba người.
 
+Mỗi lượt đi theo thứ tự **tự dự đoán → thảo luận nhóm → tự chạy → đối chiếu**. Trước khi trao đổi, mỗi người ghi ngắn dự đoán và lý do của mình. Sau trao đổi, ghi kết luận nhóm rồi tự chạy để kiểm chứng. Giữ cả dự đoán ban đầu khi nó sai; việc giải thích được sự thay đổi mới thể hiện quá trình học.
+
 | Vai | Vai trò trong lượt thảo luận | Trách nhiệm cá nhân vẫn phải làm |
 | --- | --- | --- |
 | **Operator** | Trình bày cách chạy và quyết định COMMIT/ROLLBACK để nhóm cùng kiểm tra | Tự viết, chạy và lưu bài trong repo của mình |
@@ -44,7 +46,7 @@ Luân phiên vai giữa các nhiệm vụ. **Mỗi người đều phải hoàn 
 | --- | --- | --- |
 | Trước buổi học | Phần 0: dựng `EventPassDB_Core`, đạt 22/22 PASS | [Phần II](02-build-eventpass.md) |
 | Nhịp 1 | Xem video sự cố, nhận vai | — |
-| Nhịp 2 | Phiếu sự cố: quan sát, **chốt dự đoán**, rồi mới chạy `s01_1_setup_sandbox.sql` | [Phần IV §13](04-sandbox-and-incident.md#13-preflight-và-tạo-sandbox-nhịp-2) |
+| Nhịp 2 | Phiếu sự cố: quan sát, **ghi dự đoán cá nhân → thảo luận và chốt dự đoán nhóm**, rồi mới chạy `s01_1_setup_sandbox.sql` | [Phần IV §13](04-sandbox-and-incident.md#13-preflight-và-tạo-sandbox-nhịp-2) |
 | Lý thuyết | Kiến trúc DBMS, nghi thức DML 4 bước | [Phần III](03-safety-ritual.md) |
 | Nhịp 4 | Nhiệm vụ A → B → C → D | Phần IV–VII |
 | Nhịp 6 | Nhiệm vụ E: chuyển giao sang CSDL nhóm | [Phần VIII](08-transfer.md) |

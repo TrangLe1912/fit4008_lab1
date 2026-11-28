@@ -88,7 +88,7 @@ git status
 
 ### 24.3. Thảo luận nhóm, thực hành và nộp cá nhân
 
-Luân phiên Operator–Verifier–Scribe để trao đổi dự đoán, điều kiện lọc và lý do quyết định. Mỗi người vẫn tự hoàn thành **toàn bộ Phần 0 và A–E**, chạy trên máy mình và lưu kết quả vào repo của mình. Không chia sáu file cho ba người rồi ghép thành một bài chung.
+Luân phiên Operator–Verifier–Scribe để trao đổi dự đoán, điều kiện lọc và lý do quyết định. Theo thứ tự **tự dự đoán → thảo luận nhóm → tự chạy → đối chiếu**; nhật ký lưu riêng dự đoán cá nhân ban đầu, kết luận nhóm và giải thích sau khi kiểm chứng. Mỗi người vẫn tự hoàn thành **toàn bộ Phần 0 và A–E**, chạy trên máy mình và lưu kết quả vào repo của mình. Không chia sáu file cho ba người rồi ghép thành một bài chung.
 
 Mỗi sinh viên commit và push vào repo cá nhân; không push sang repo của bạn, không đổi `origin` sang repo nhóm. Được tham khảo ý tưởng đã thảo luận nhưng phải tự giải thích câu lệnh và kết quả. Ghi thông tin kiểm tra chéo riêng, không thay minh chứng cá nhân bằng ảnh hoặc số liệu của người khác.
 

@@ -14,8 +14,8 @@
 - [ ] `01` → `02` chạy không lỗi; `SessionSeats` = 5960
 - [ ] `99_verify.sql` → **22/22 mục PASS**, ghi kết quả tự chạy vào nhật ký
 - [ ] Tự chạy `s01_1_setup_sandbox.sql` trên máy mình với đúng mã nhóm
-- [ ] Phiếu sự cố: cùng thảo luận và ghi dự đoán **trước** khi chạy `s01_1`
-- [ ] A: ghi dự đoán trước khi chạy `s01_2`, tự trả lời câu hỏi của ba bảng kết quả
+- [ ] Phiếu sự cố: tự ghi dự đoán và lý do trước thảo luận, sau đó ghi kết luận nhóm; hoàn tất trước khi chạy `s01_1`
+- [ ] A: tự dự đoán → thảo luận nhóm → tự chạy `s01_2` → đối chiếu; giữ dự đoán ban đầu và tự giải thích ba bảng kết quả
 - [ ] B: tự chạy 8 truy vấn, ghi kết quả và kết luận
 - [ ] C: tự hoàn thiện/chạy DML, lưu số dòng và lý do COMMIT/ROLLBACK
 - [ ] Self-check trên máy tôi: K1 = PASS, K2 = SAFE_COMMIT_OK hoặc BASELINE có lý do, K3 = PASS

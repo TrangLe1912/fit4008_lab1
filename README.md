@@ -45,7 +45,7 @@ Kiểm tra `origin` trỏ đến **repo cá nhân được cấp trong Organizat
 
 Quy trình: **Nhận repo → clone → làm bài → git add → git commit → git push → kiểm tra bài trên GitHub**. Xem [hướng dẫn nộp bài bằng Git](docs/09-submission.md) để tạo thư mục bài nộp, lưu tiến độ cá nhân và xác nhận nộp thành công.
 
-Nhóm cùng trao đổi dự đoán và đối chiếu kết quả; mỗi sinh viên vẫn phải tự hoàn thành mọi nhiệm vụ A–E. `GroupCode` chỉ là nhãn sandbox trên SQL Server cục bộ, không phải tên repo hay mã định danh người nộp. Ghi họ tên, MSSV, GitHub username và link repo cá nhân trong các mẫu bài nộp.
+Trong mỗi lượt hoạt động, thực hiện **tự dự đoán → thảo luận nhóm → tự chạy → đối chiếu**. Ghi ngắn dự đoán cá nhân trước khi nghe ý kiến nhóm, rồi ghi kết luận chung và kết quả tự kiểm chứng; giữ lại dự đoán ban đầu kể cả khi sai. Mỗi sinh viên vẫn phải tự hoàn thành mọi nhiệm vụ A–E. `GroupCode` chỉ là nhãn sandbox trên SQL Server cục bộ, không phải tên repo hay mã định danh người nộp. Ghi họ tên, MSSV, GitHub username và link repo cá nhân trong các mẫu bài nộp.
 
 ## Cấu trúc
 
