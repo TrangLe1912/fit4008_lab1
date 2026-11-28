@@ -1,6 +1,9 @@
 /* =====================================================================
    FIT4008 Lab01 | s01_safe_dml.sql — BÀI LÀM NHIỆM VỤ C (nộp file này)
-   Nhóm: Gxx        Operator: ...        Verifier: ...        Scribe: ...
+   Người thực hiện: ...        MSSV: ...        Lớp: ...
+   GitHub username: ...        Repo cá nhân được cấp: ...
+   Nhóm thảo luận / GroupCode: Gxx (không thay thế MSSV)
+   Bài cá nhân: tự hoàn thiện, tự chạy, commit và push trong repo của mình.
 
    Yêu cầu OPS-0412: tăng 10% giá ghế VIP của suất 4, làm tròn đến đồng.
    Làm trên SANDBOX dbo.s01_SessionSeats_Sandbox — KHÔNG sửa dbo.SessionSeats.

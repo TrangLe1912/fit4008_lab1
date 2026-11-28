@@ -33,4 +33,17 @@ Lỗi kết nối, dịch vụ SQL Server, chứng chỉ, đăng nhập: xem [x�
 
 Nếu vẫn lỗi, gửi giảng viên: tên file đang chạy, số lỗi và thông báo đầy đủ, kết quả `SELECT DB_NAME(), @@VERSION;`. Che tên máy và tên tài khoản trong ảnh.
 
+
+## 29. Lỗi khi nhận và nộp repo cá nhân
+
+| Hiện tượng | Cách xử lý |
+| --- | --- |
+| Không mở/clone được repo được cấp | Đăng nhập đúng tài khoản GitHub, kiểm tra đã nhận bài và quyền truy cập; gửi link repo cùng thông báo lỗi cho giảng viên |
+| `origin` trỏ về repo nguồn hoặc repo của bạn | Dừng push, kiểm tra link repo cá nhân được cấp; làm theo [hướng dẫn nhận repo](../README.md#tải-repo) hoặc báo giảng viên |
+| Đã commit nhưng GitHub chưa có bài | Kiểm tra đúng nhánh `main`, chạy `git push origin main`, rồi mở repo cá nhân trên GitHub để xác nhận |
+| `nothing to commit` | Kiểm tra đã lưu file và đúng `MSSV_lab01/`; nếu bài đã commit, kiểm tra nó đã được push chưa |
+| `non-fast-forward`, xung đột khi pull/rebase | Dừng, giữ nguyên bài và ghi thông báo; không force push; nhờ giảng viên hỗ trợ nếu chưa biết xử lý |
+| Đã push nhưng thiếu ảnh hoặc file | Kiểm tra file có trong thư mục bài nộp, dùng đường dẫn tương đối; add, commit, push phần còn thiếu và kiểm tra lại trên GitHub |
+
+
 [← Trang bắt đầu](../README.md)

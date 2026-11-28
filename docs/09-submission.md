@@ -1,31 +1,43 @@
 [← Trang bắt đầu](../README.md)
 
-# Phần IX. Nộp bài
+# Phần IX. Nộp bài cá nhân bằng Git
 
 ## 24. Hồ sơ nộp
 
-Mỗi nhóm nộp **một** thư mục `Gxx_lab01/` (thay `Gxx` bằng mã nhóm) ở thư mục gốc của **repo Lab01 được cấp cho nhóm trong GitHub Organization của lớp**. Nộp bài bằng **Git: add → commit → push lên nhánh `main`**. Giảng viên chấm nội dung đã có trên GitHub; chỉ lưu file hoặc commit trên máy chưa hoàn tất nộp bài.
+**Mỗi sinh viên nhận một repo và nộp một bài riêng** trong GitHub Organization của lớp. Tạo thư mục `MSSV_lab01/` ở gốc repo, thay `MSSV` bằng mã sinh viên của mình. Thực hành A–E trên SQL Server cục bộ và nộp bằng **Git: add → commit → push lên nhánh `main`** của repo cá nhân được cấp.
 
-| File | Nội dung | Nhiệm vụ |
+Giảng viên chấm bài của từng sinh viên trên GitHub. Lưu file hoặc commit trên máy chưa hoàn tất nộp bài. Nhóm 3 người chỉ phục vụ thảo luận và kiểm tra chéo; không có đại diện nộp thay cả nhóm.
+
+| File trong `MSSV_lab01/` | Nội dung cá nhân phải hoàn thành | Nhiệm vụ |
 | --- | --- | --- |
-| `lab_log.md` | Nhật ký lab: Phần 0, preflight, tái hiện sự cố, các lần chạy DML | 0, A, C |
-| `s01_detective.md` | 8 câu thám tử dữ liệu | B |
-| `s01_safe_dml.sql` | Giao dịch DML an toàn đã chạy | C |
-| `s01_evidence.md` | Bằng chứng chạy C: số dòng, quyết định, kết quả `s01_3_self_check.sql` | C |
-| `s01_constraints.md` | Bảng bốn loại ràng buộc và kết luận | D |
-| `group_transfer_card.md` | DML safety card cho CSDL nhóm | E |
+| `lab_log.md` | Nhận diện người nộp, nhật ký Phần 0, preflight, tái hiện sự cố và các lần chạy DML của mình | 0, A, C |
+| `s01_detective.md` | Tự viết/chạy 8 truy vấn, ghi kết quả quan sát và kết luận | B |
+| `s01_safe_dml.sql` | Giao dịch DML an toàn do mình hoàn thiện, có thông tin người thực hiện | C |
+| `s01_evidence.md` | Kết quả chạy trên máy mình: số dòng, quyết định, kiểm giá và self-check | C |
+| `s01_constraints.md` | Truy vấn metadata, bốn loại ràng buộc và giải thích của mình | D |
+| `group_transfer_card.md` | Safety card áp dụng cho CSDL đồ án nhóm, có phần đóng góp và giải thích cá nhân | E |
 
-### 24.1. Chuẩn bị thư mục bài làm
+Ảnh minh chứng (nếu dùng) đặt trong `MSSV_lab01/evidence/` và liên kết bằng đường dẫn tương đối. Ghi họ tên, MSSV, lớp, GitHub username và link repo cá nhân trong các mẫu. `GroupCode` chỉ là mã thảo luận/sandbox trên máy mình, không phải MSSV hay mã repo.
 
-Clone repo được cấp theo [hướng dẫn nhận repo](../README.md#tải-repo). Mở PowerShell tại thư mục gốc của repo, nơi có `README.md`, `database/`, `scripts/` và `templates/`.
+### 24.1. Nhận repo và tạo thư mục bài làm
 
-Ví dụ dưới đây dùng nhóm **G01**. Thay mọi `G01` bằng mã nhóm của bạn. Nhánh nộp bài là `main`.
+Clone **repo được cấp cho chính mình** theo [hướng dẫn nhận repo](../README.md#tải-repo). Mở PowerShell tại thư mục gốc của bản clone, nơi có `README.md`, `database/`, `scripts/` và `templates/`.
+
+Chạy lần lượt các lệnh dưới. Nhập MSSV khi được hỏi; ví dụ MSSV `20260001` sẽ tạo `20260001_lab01/`. Dùng nhánh nộp `main`.
 
 ```powershell
 git remote -v
 git switch main
 git pull --rebase origin main
-New-Item -ItemType Directory -Force G01_lab01
+$StudentId = Read-Host "Nhap MSSV cua ban"
+$SubmissionDir = "${StudentId}_lab01"
+if ([string]::IsNullOrWhiteSpace($StudentId) -or $StudentId -match '[^A-Za-z0-9_-]') {
+    throw "MSSV khong hop le. Dung chu, so, dau gach ngang hoac gach duoi."
+}
+if (Test-Path $SubmissionDir) {
+    throw "Thu muc bai lam da ton tai. Giu bai hien co, khong sao chep de mau."
+}
+New-Item -ItemType Directory -Path $SubmissionDir
 $Files = @(
     "lab_log.md",
     "s01_detective.md",
@@ -35,53 +47,72 @@ $Files = @(
     "group_transfer_card.md"
 )
 foreach ($File in $Files) {
-    Copy-Item "templates/$File" "G01_lab01/$File"
+    Copy-Item "templates/$File" "$SubmissionDir/$File"
 }
 ```
 
-Kiểm tra `origin` đúng repo của nhóm trước khi làm tiếp. Chỉ sao chép mẫu **lần đầu**, khi chưa điền bài; chạy lại bước sao chép có thể ghi đè bài đã làm. Điền bài và chạy SQL từ các file trong `G01_lab01/`. Ghi danh sách thành viên và người thực hiện từng phần trong `lab_log.md`. Nếu dùng ảnh minh chứng, lưu vào `G01_lab01/evidence/` và liên kết bằng đường dẫn tương đối trong file Markdown.
+Kiểm tra `origin` trỏ đúng repo cá nhân trong Organization trước khi làm tiếp. Nếu một lệnh báo lỗi, dừng và xử lý xong rồi mới tiếp tục. Chỉ sao chép mẫu lần đầu; khi đã có bài, mở thư mục hiện có để tiếp tục.
 
-### 24.2. Commit và push để nộp bài
+Tự điền và thực hành trên các bản trong thư mục bài nộp. Riêng Phần 0 và script hỗ trợ vẫn chạy từ `database/`, `scripts/`. Sửa `@GroupCode` trong `scripts/s01_1_setup_sandbox.sql` theo mã nhóm thảo luận, không đổi nó thành MSSV.
 
-Sau khi lưu bài và tự kiểm tra, chạy tại thư mục gốc của repo (ví dụ nhóm G01):
+### 24.2. Commit và push bài cá nhân
+
+Lưu các file, kiểm tra bài và chạy tại thư mục gốc repo. Khối lệnh dưới hỏi lại MSSV nên vẫn dùng được khi mở PowerShell mới.
 
 ```powershell
+$StudentId = Read-Host "Nhap MSSV cua ban"
+$SubmissionDir = "${StudentId}_lab01"
+if ([string]::IsNullOrWhiteSpace($StudentId) -or $StudentId -match '[^A-Za-z0-9_-]') {
+    throw "MSSV khong hop le."
+}
+if (-not (Test-Path $SubmissionDir -PathType Container)) {
+    throw "Chua thay thu muc bai lam. Kiem tra MSSV va thu muc hien tai."
+}
+git remote -v
+git branch --show-current
 git status
-git add -- G01_lab01/
+git add -- "$SubmissionDir" "scripts/s01_1_setup_sandbox.sql"
 git diff --cached --stat
-git commit -m "Lab01: hoan thanh bai lam nhom G01"
+git commit -m "Lab01: hoan thanh bai lam ca nhan $StudentId"
 git pull --rebase origin main
 git push origin main
 git status
 ```
 
-- Trước khi commit, kiểm tra danh sách file được đưa vào commit; bài nộp nằm trong thư mục của nhóm và có đầy đủ minh chứng được liên kết.
-- Chạy các lệnh lần lượt. Nếu một lệnh báo lỗi, xử lý xong rồi mới tiếp tục.
-- Khi nhóm cập nhật bài, lặp lại add → commit → pull → push. Có thể commit theo từng nhiệm vụ để ghi nhận tiến độ.
-- Nếu Git yêu cầu tên/email tác giả commit, cấu hình tài khoản Git theo Lab00 rồi chạy lại commit.
-- Nếu pull/rebase có xung đột hoặc push bị từ chối, phối hợp với thành viên đang sửa file đó; cần hỗ trợ thì báo giảng viên. Không dùng force push để ghi đè bài của thành viên khác.
+- Kiểm tra đúng repo cá nhân và nhánh `main` trước khi add/commit/push. Nếu chưa ở `main`, dừng và làm theo bước chuẩn bị hoặc báo giảng viên.
+- Chạy lần lượt, xử lý lỗi trước khi chạy lệnh tiếp theo. Lệnh add đưa vào commit thư mục bài làm cùng script setup đã sửa mã nhóm.
+- Kiểm tra `git diff --cached --stat`: không đưa mật khẩu, dữ liệu thật hay file ngoài phạm vi bài vào commit.
+- Khi cập nhật bài, lặp lại add → commit → pull → push. Có thể commit theo từng nhiệm vụ để lưu tiến độ.
+- Nếu Git hỏi tên/email tác giả, cấu hình theo Lab00 rồi commit lại. Nếu không có thay đổi mới để commit, kiểm tra commit hiện có và tiếp tục push nếu nó chưa được đẩy lên.
+- Nếu pull/rebase có xung đột hoặc push bị từ chối, ghi lại thông báo và báo giảng viên khi cần hỗ trợ; không force push để bỏ qua lỗi.
 
-### 24.3. Đồng bộ khi làm theo nhóm
+### 24.3. Thảo luận nhóm, thực hành và nộp cá nhân
 
-Mỗi thành viên làm trên bản clone của mình, cùng trỏ đến repo được cấp cho nhóm. Phân công người sửa từng file để tránh sửa chồng nhau. Trước mỗi lượt làm, khi đã commit các thay đổi của lượt trước, chạy `git pull --rebase origin main` để lấy bài mới nhất. Sau khi hoàn thành phần việc, commit và push để các thành viên khác cập nhật.
+Luân phiên Operator–Verifier–Scribe để trao đổi dự đoán, điều kiện lọc và lý do quyết định. Mỗi người vẫn tự hoàn thành **toàn bộ Phần 0 và A–E**, chạy trên máy mình và lưu kết quả vào repo của mình. Không chia sáu file cho ba người rồi ghép thành một bài chung.
+
+Mỗi sinh viên commit và push vào repo cá nhân; không push sang repo của bạn, không đổi `origin` sang repo nhóm. Được tham khảo ý tưởng đã thảo luận nhưng phải tự giải thích câu lệnh và kết quả. Ghi thông tin kiểm tra chéo riêng, không thay minh chứng cá nhân bằng ảnh hoặc số liệu của người khác.
+
+Safety card có thể cùng thống nhất ở mức thiết kế cho CSDL đồ án nhóm; từng người ghi rõ phần đóng góp và diễn giải cá nhân. Nếu chưa chạy được một phần, ghi `UNVERIFIED` và lý do. Chưa có bạn kiểm tra chéo thì ghi “chưa đối chiếu”, không tự xác nhận.
 
 ### 24.4. Xác nhận đã nộp
 
-1. Mở **repo của nhóm trong Organization** trên GitHub, chọn nhánh **main**.
-2. Mở `Gxx_lab01/`, kiểm tra đủ **6 file chính** trong bảng trên và các ảnh minh chứng liên quan.
-3. Mở file để xác nhận đã có nội dung bài làm mới nhất; kiểm tra ảnh và liên kết hiển thị được.
-4. Đối chiếu commit mới nhất trên GitHub với kết quả `git log -1 --oneline` trên máy.
+1. Mở **repo được cấp cho chính mình trong Organization** trên GitHub, chọn nhánh **main**.
+2. Mở `MSSV_lab01/` đúng mã sinh viên, kiểm tra đủ **6 file chính** và các minh chứng liên quan.
+3. Kiểm tra thông tin người nộp, nội dung mới nhất, ảnh và liên kết hiển thị được.
+4. Đối chiếu commit mới nhất trên GitHub với `git log -1 --oneline` trên máy.
 
-**Chỉ hoàn tất nộp khi commit chứa bài làm đã xuất hiện trên GitHub ở đúng repo và nhánh nộp.** Thực hiện trước hạn do giảng viên thông báo.
+**Chỉ hoàn tất nộp khi commit chứa bài cá nhân đã xuất hiện trên GitHub ở đúng repo và nhánh nộp.** Thực hiện trước hạn giảng viên thông báo.
 
 ## 25. Quy tắc minh chứng
 
-- Mỗi con số phải có truy vấn tạo ra nó. Không điền tay số dòng chưa chạy.
+- Mỗi con số phải có truy vấn và lần chạy của chính sinh viên tạo ra nó. Không điền tay số dòng chưa chạy, không dùng minh chứng của bạn thay cho phần chưa thực hiện.
 - Ảnh chụp hoặc kết quả dán vào phải thấy được **tên database** và **thời điểm** (bảng `PREFLIGHT` / `SELF_CHECK` đã có sẵn hai thông tin này).
 - Chưa chạy được thì ghi `UNVERIFIED` và lý do. Không ghi `PASS` cho việc chưa làm.
 - Che tên máy, tên tài khoản Windows nếu xuất hiện trong ảnh.
 
-## 26. Tiêu chí đánh giá
+## 26. Tiêu chí đánh giá cá nhân
+
+Chấm riêng từng sinh viên theo nội dung, SQL và minh chứng trên repo cá nhân; không lấy một bài chung làm điểm mặc định cho cả nhóm.
 
 | Tiêu chí | Minh chứng | Điểm |
 | --- | --- | ---: |
@@ -91,7 +122,7 @@ Mỗi thành viên làm trên bản clone của mình, cùng trỏ đến repo �
 | DML theo tập hợp | `UPDATE … FROM … JOIN`, lọc theo `TypeName`, không cursor/WHILE | 1 |
 | Ràng buộc | Phân biệt PK/FK/CHECK/UNIQUE, có truy vấn metadata, kết luận đúng về sự cố | 2 |
 | Chuyển giao | Safety card đủ 6 mục, có tiêu chí rollback và câu kiểm sau | 1 |
-| Nhật ký và trung thực bằng chứng | Nhật ký đủ; số liệu có nguồn; ghi `UNVERIFIED` khi cần | 1 |
+| Nhật ký và trung thực bằng chứng | Nhật ký cá nhân đủ nhận diện và lần chạy; số liệu có nguồn; ghi `UNVERIFIED` khi cần; bài đã push lên repo cá nhân | 1 |
 | **Tổng** | | **10** |
 
 Bài có thao tác DML trên bảng nguồn ngoài ngoại lệ ở [Nhiệm vụ D §21](07-constraints.md#21-thử-nghiệm-có-rollback-tùy-chọn-trên-sandbox-hoặc-trong-transaction) bị đánh giá **chưa đạt** tiêu chí an toàn. Giảng viên có thể điều chỉnh trọng số và thông báo trên lớp.

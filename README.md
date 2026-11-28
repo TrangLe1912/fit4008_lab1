@@ -1,8 +1,8 @@
 # Lab01 – Dựng EventPassDB và DML an toàn
 
-Học phần **FIT4008 – Hệ quản trị cơ sở dữ liệu** · Buổi 1 · v1.0
+Học phần **FIT4008 – Hệ quản trị cơ sở dữ liệu** · Buổi 1 · v1.1
 
-Dành cho lớp **CNTT 19-03** và **KHMT-HTTT 19-01**. Làm theo nhóm 3 người (Operator, Verifier, Scribe); mỗi người chạy trên SQL Server của máy mình.
+Dành cho lớp **CNTT 19-03** và **KHMT-HTTT 19-01**. Thảo luận theo nhóm 3 người (Operator, Verifier, Scribe), **thực hành và nộp bài cá nhân: mỗi sinh viên một repo**. Mỗi người tự chạy SQL trên máy mình, ghi minh chứng và push bài lên repo riêng được cấp.
 
 Lab01 bắt đầu từ môi trường đã **ENVIRONMENT READY** ở [Lab00](https://github.com/TrangLe1912/fit4008_lab0_set_up). Bạn sẽ dựng CSDL `EventPassDB_Core` – hệ thống bán vé concert dùng suốt học phần – rồi điều tra sự cố "tăng giá VIP suất 4 nhưng tăng nhầm cả hệ thống" và viết lại thao tác cập nhật an toàn.
 
@@ -26,24 +26,26 @@ Trước khi bắt đầu, đọc [tổng quan và quy tắc lớp](docs/01-over
 
 **Lab00:** sinh viên clone [repo hướng dẫn cài đặt](https://github.com/TrangLe1912/fit4008_lab0_set_up) để chuẩn bị môi trường.
 
-**Lab01:** giảng viên phát repo qua **GitHub Organization của lớp**. Sinh viên **bắt buộc dùng Git** để clone repo được cấp, lưu bài bằng commit và nộp bài bằng push lên chính repo đó.
+**Lab01:** giảng viên phát **một repo riêng cho mỗi sinh viên** qua GitHub Organization của lớp. Sinh viên **bắt buộc dùng Git** để clone repo của mình, lưu bài bằng commit và nộp bài bằng push lên chính repo đó.
 
 1. Mở link nhận Lab01 do giảng viên cung cấp, đăng nhập đúng tài khoản GitHub dùng cho học phần và nhận repo theo hướng dẫn.
-2. Truy cập repo được cấp cho nhóm trong Organization của lớp, kiểm tra đúng nhóm và quyền truy cập.
-3. Chọn **Code → HTTPS**, sao chép URL repo của nhóm. Mở PowerShell tại thư mục muốn lưu bài, chạy:
+2. Truy cập repo được cấp cho chính mình trong Organization của lớp; kiểm tra đúng tài khoản sinh viên và quyền truy cập.
+3. Chọn **Code → HTTPS**, sao chép URL repo cá nhân được cấp. Mở PowerShell tại thư mục muốn lưu bài, chạy:
 
 ```powershell
-$RepoUrl = Read-Host "Dan URL HTTPS repo Lab01 duoc cap cho nhom"
+$RepoUrl = Read-Host "Dan URL HTTPS repo Lab01 ca nhan duoc cap"
 git clone "$RepoUrl" lab01
 cd lab01
 git remote -v
 ```
 
-Kiểm tra `origin` trỏ đến **repo của nhóm trong Organization của lớp**. Nếu đúng, mở thư mục `lab01` bằng **File → Open Folder** trong VS Code. Mỗi thành viên clone repo của nhóm trên máy mình.
+Kiểm tra `origin` trỏ đến **repo cá nhân được cấp trong Organization của lớp**. Nếu đúng, mở thư mục `lab01` bằng **File → Open Folder** trong VS Code. Mỗi người tự clone repo của mình; không dùng repo của bạn cùng nhóm để nộp bài.
 
-**Không dùng Download ZIP để làm bài Lab01.** Link nhận bài sẽ được giảng viên thông báo khi phát lab. Repo `TrangLe1912/fit4008_lab1` là nguồn học liệu; bài nộp phải nằm trong repo được cấp cho nhóm.
+**Không dùng Download ZIP để làm bài Lab01.** Link nhận bài sẽ được giảng viên thông báo khi phát lab. Repo `TrangLe1912/fit4008_lab1` là nguồn học liệu; bài nộp phải nằm trong repo cá nhân được cấp.
 
-Quy trình: **Nhận repo → clone → làm bài → git add → git commit → git push → kiểm tra bài trên GitHub**. Xem [hướng dẫn nộp bài bằng Git](docs/09-submission.md) để tạo thư mục bài nộp, đồng bộ nhóm và xác nhận nộp thành công.
+Quy trình: **Nhận repo → clone → làm bài → git add → git commit → git push → kiểm tra bài trên GitHub**. Xem [hướng dẫn nộp bài bằng Git](docs/09-submission.md) để tạo thư mục bài nộp, lưu tiến độ cá nhân và xác nhận nộp thành công.
+
+Nhóm cùng trao đổi dự đoán và đối chiếu kết quả; mỗi sinh viên vẫn phải tự hoàn thành mọi nhiệm vụ A–E. `GroupCode` chỉ là nhãn sandbox trên SQL Server cục bộ, không phải tên repo hay mã định danh người nộp. Ghi họ tên, MSSV, GitHub username và link repo cá nhân trong các mẫu bài nộp.
 
 ## Cấu trúc
 
@@ -56,8 +58,8 @@ docs/        hướng dẫn từng phần
 
 ## Hoàn thành Lab01
 
-Nộp thư mục `Gxx_lab01/` bằng **commit và push lên nhánh `main` của repo được cấp cho nhóm trong Organization của lớp**, theo [hướng dẫn nộp bài bằng Git](docs/09-submission.md). Tự kiểm bằng [checklist](templates/checklist.md). Gặp lỗi: xem [xử lý lỗi](docs/10-troubleshooting.md); chưa xử lý được thì báo giảng viên trạng thái **CẦN HỖ TRỢ** kèm thông báo lỗi.
+Mỗi sinh viên nộp thư mục `MSSV_lab01/` (thay `MSSV` bằng mã sinh viên của mình) bằng **commit và push lên nhánh `main` của repo cá nhân được cấp trong Organization của lớp**, theo [hướng dẫn nộp bài bằng Git](docs/09-submission.md). Tự kiểm bằng [checklist](templates/checklist.md). Gặp lỗi: xem [xử lý lỗi](docs/10-troubleshooting.md); chưa xử lý được thì báo giảng viên trạng thái **CẦN HỖ TRỢ** kèm thông báo lỗi.
 
 [Sơ đồ bảng EventPassDB dùng trong lab](docs/11-eventpass-schema.md) · [Lịch sử thay đổi](CHANGELOG.md)
 
-Toàn bộ dữ liệu EventPassDB là dữ liệu **giả** (email `@example.com`, số điện thoại đầu `000`). Không đưa dữ liệu thật, mật khẩu hay thông tin kết nối riêng vào bài nộp hoặc GitHub.
+Toàn bộ dữ liệu EventPassDB là dữ liệu **giả** (email `@example.com`, số điện thoại đầu `000`). Không đưa dữ liệu nghiệp vụ thật, mật khẩu hay thông tin kết nối riêng vào bài nộp hoặc GitHub. Thông tin người nộp (họ tên, MSSV, GitHub username) chỉ điền vào các mục nhận diện được yêu cầu.

@@ -1,6 +1,10 @@
-# Nhiệm vụ B — Thám tử dữ liệu · Nhóm `Gxx`
+# Nhiệm vụ B — Thám tử dữ liệu — Cá nhân
 
-Mỗi câu: **câu hỏi → truy vấn → kết quả quan sát → kết luận một câu**. Chỉ dùng `SELECT`. Đề bài đầy đủ: [docs/05-detective.md](../docs/05-detective.md).
+Họ tên: …  · MSSV: …  · Lớp: …
+GitHub username: …  · Repo cá nhân được cấp: …
+Nhóm thảo luận / `GroupCode`: `Gxx` (chỉ là mã hoạt động trên lớp).
+
+Tự chạy từng truy vấn trên máy mình và ghi kết quả của mình. Mỗi câu: **câu hỏi → truy vấn → kết quả quan sát → kết luận một câu**. Chỉ dùng `SELECT`. Đề bài đầy đủ: [docs/05-detective.md](../docs/05-detective.md).
 
 ## Q1. Suất 4–9: tên sự kiện và trạng thái
 

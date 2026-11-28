@@ -1,28 +1,34 @@
-# Nhật ký Lab01 — Nhóm `Gxx`
+# Nhật ký Lab01 — Cá nhân
 
-| Vai | Họ tên (tên gọi) |
-| --- | --- |
-| Operator | |
-| Verifier | |
-| Scribe | |
+Họ tên: …  · MSSV: …  · Lớp: …
+GitHub username: …  · Repo cá nhân được cấp: …
+Nhóm thảo luận / `GroupCode`: `Gxx` (chỉ là mã hoạt động trên lớp).
 
-Ghi theo thứ tự thời gian. Mỗi con số phải đến từ một lần chạy có ghi ở đây.
+## Hoạt động nhóm trên lớp
 
-## Phần 0 — Dựng EventPassDB (mỗi thành viên một dòng)
+| Thành viên thảo luận | MSSV | Vai trong lượt thảo luận |
+| --- | --- | --- |
+| Tôi | | |
+| Bạn 1 | | |
+| Bạn 2 | | |
 
-| Thành viên | Thời điểm | ProductVersion | Kết quả `99_verify.sql` |
+Vai được luân phiên; mọi kết quả trong nhật ký dưới đây là do **tôi tự chạy**. Ghi theo thời gian; chưa thực hiện thì ghi `UNVERIFIED`.
+
+## Phần 0 — Dựng EventPassDB trên máy tôi
+
+| Người chạy (MSSV) | Thời điểm | ProductVersion | Kết quả `99_verify.sql` |
 | --- | --- | --- | --- |
 | | | 16. | …/22 PASS |
-| | | 16. | …/22 PASS |
-| | | 16. | …/22 PASS |
+
+Bảng kết quả / đường dẫn minh chứng:
 
 ## Preflight và sandbox (`s01_1_setup_sandbox.sql`)
 
-- Thời điểm: …  · Máy chạy: Operator / Verifier
+- Thời điểm tôi chạy: …
 - `CurrentDatabase`: …  · `GroupCode`: …
 - `SandboxRows`: …  · `RowsAtBaseline`: …
 - Số ghế VIP suất 4 (`BEFORE_INCIDENT`): …
-- Verifier đối chiếu: khớp / không khớp — ghi chú: …
+- Người kiểm tra chéo (nếu có): …  · Khớp / không khớp / chưa đối chiếu: …
 
 ## Nhiệm vụ A — Tái hiện sự cố (`s01_2_incident_replay.sql`)
 
@@ -30,19 +36,26 @@ Ghi theo thứ tự thời gian. Mỗi con số phải đến từ một lần c
 - `IntendedRowCount` = …  · `SandboxRowCount` = …  · `ActualAffectedRowCount` = …
 - Suất/loại vé bị đổi giá (từ `AFTER_UPDATE`): …
 - `RowsStillChanged` sau ROLLBACK = …  vì …
-- So với dự đoán đã chốt trong phiếu sự cố: giữ / bổ sung / đổi — lý do: …
+- So với dự đoán trong phiếu sự cố: giữ / bổ sung / đổi — lý do của tôi: …
 
-## Các lần thay đổi dữ liệu (Nhiệm vụ C, D)
+## Các lần tôi thay đổi dữ liệu (Nhiệm vụ C, D)
 
-Chép khối dưới cho mỗi lần chạy có `BEGIN TRANSACTION`.
+Chép khối dưới cho mỗi lần tự chạy có `BEGIN TRANSACTION`.
 
 ```text
-Lần #: …        Thời điểm: …        Database: EventPassDB_Core        Người chạy: …
+Lần #: …        Thời điểm: …        Database: EventPassDB_Core        MSSV người chạy: …
 1. SELECT trước — điều kiện: …
 2. @ExpectedRows = …   (truy vấn: …)
 3. BEGIN TRAN — DML: …
    @AffectedRows (@@ROWCOUNT) = …
 4. Ngoài phạm vi trước/sau = … / …
-   Quyết định: COMMIT / ROLLBACK — lý do: …
-   Verifier xác nhận: có / không
+   Quyết định: COMMIT / ROLLBACK — lý do của tôi: …
+   Kiểm tra chéo (nếu có): người kiểm …; nhận xét … / chưa đối chiếu
 ```
+
+## Tiến độ Git cá nhân
+
+- Các nhiệm vụ tôi đã tự hoàn thành: …
+- Phần chưa xác minh và lý do: …
+- Phần tôi được nhóm góp ý và cách tôi giải thích/kiểm chứng lại: …
+- Đã push lên nhánh `main` của repo cá nhân và kiểm tra nội dung trên GitHub: có / chưa

@@ -1,4 +1,8 @@
-# DML Safety Card · Nhóm `Gxx`
+# DML Safety Card — Cá nhân
+
+Họ tên: …  · MSSV: …  · Lớp: …
+GitHub username: …  · Repo cá nhân được cấp: …
+Nhóm thảo luận / `GroupCode`: `Gxx` (chỉ là mã hoạt động trên lớp).
 
 CSDL đồ án: …  · Trạng thái: đã chạy thử / `UNVERIFIED` (chỉ thiết kế)
 
@@ -13,6 +17,14 @@ CSDL đồ án: …  · Trạng thái: đã chạy thử / `UNVERIFIED` (chỉ t
 | 5 | Tiêu chí `ROLLBACK` | |
 | 6 | Câu kiểm chứng sau `COMMIT` | |
 
-Người lập: …  · Người kiểm (Verifier): …
+Phần tôi đóng góp vào ý tưởng/card: …
 
-Không ghi dữ liệu cá nhân thật, mật khẩu hay chuỗi kết nối.
+Lý do của tôi khi chọn điều kiện lọc, tiêu chí rollback và câu kiểm chứng: …
+
+Thành viên cùng thảo luận nội dung (nếu có): …
+
+Người kiểm tra chéo (nếu có): …  · Nhận xét / chưa đối chiếu: …
+
+Kết quả chạy ở card là do tôi thực hiện / `UNVERIFIED` (chưa tự chạy).
+
+Không ghi dữ liệu cá nhân của khách hàng/người dùng nghiệp vụ, mật khẩu hay chuỗi kết nối.

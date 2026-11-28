@@ -2,7 +2,7 @@
 
 # Phần VIII. Nhiệm vụ E – Chuyển giao sang CSDL nhóm
 
-Thời gian: 15 phút. Ghi vào [`templates/group_transfer_card.md`](../templates/group_transfer_card.md).
+Thời gian: 15 phút. Mỗi sinh viên điền bản [`templates/group_transfer_card.md`](../templates/group_transfer_card.md) trong thư mục `MSSV_lab01/` của repo cá nhân. Tên file được giữ vì card áp dụng cho CSDL đồ án nhóm; đây vẫn là bài nộp của từng người.
 
 ## 23. Yêu cầu
 
@@ -17,7 +17,9 @@ Chọn **một bảng giao dịch** trong CSDL đồ án của nhóm (bảng có
 
 Nếu CSDL nhóm chưa có dữ liệu thật để chạy, viết card ở mức thiết kế và ghi `UNVERIFIED`; không điền số dòng giả định như thể đã chạy.
 
-Không đưa dữ liệu cá nhân thật, mật khẩu hay chuỗi kết nối vào card.
+Nhóm có thể thống nhất bảng và ý tưởng safety card. Mỗi sinh viên phải tự trình bày, ghi phần đóng góp và giải thích lý do chọn điều kiện lọc, tiêu chí rollback, cách kiểm chứng. Nếu nội dung được thảo luận hoặc dùng chung, ghi rõ thành viên cùng tham gia; không nhận kết quả chạy của người khác là của mình.
+
+Không đưa dữ liệu nghiệp vụ cá nhân thật, mật khẩu hay chuỗi kết nối vào card; thông tin họ tên/MSSV người nộp chỉ điền vào mục nhận diện theo yêu cầu học phần.
 
 [Tiếp: Nộp bài](09-submission.md)
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1 – Mỗi sinh viên một repo (28/11/2026)
+
+- Nhận repo cá nhân trong Organization, bắt buộc clone bằng Git và nộp bằng commit/push lên `main`.
+- Đổi thư mục bài nộp thành `MSSV_lab01/`; mỗi người tự thực hiện Phần 0 và A–E, ghi nhận diện và minh chứng tự chạy.
+- Giữ nhóm 3 người để thảo luận/kiểm tra chéo; `GroupCode` chỉ là nhãn sandbox cục bộ, không phải mã người nộp.
+- Đồng bộ README, hướng dẫn, nhật ký, các mẫu bài làm, checklist và tiêu chí chấm cá nhân; giữ tổng điểm 10.
+- Giữ nguyên logic SQL và dữ liệu EventPassDB đã kiểm thử.
+
 ## 1.0 – Lab01 trên GitHub
 
 - Lab01 nối tiếp Lab00: dựng `EventPassDB_Core` trên SQL Server 2022 của máy thực hành (localhost), không dùng server nhóm.

@@ -11,7 +11,7 @@ Lab01 không tái hiện sự cố trên bảng nguồn. Script sao chép ghế 
 Chỉ làm bước này **sau khi nhóm đã chốt dự đoán** trong phiếu sự cố.
 
 1. Mở `scripts/s01_1_setup_sandbox.sql`.
-2. Sửa **một dòng**: `@GroupCode = N'Gxx'` thành mã nhóm do giảng viên cấp, ví dụ `N'G07'`. Cả ba thành viên dùng cùng một mã.
+2. Sửa **một dòng**: `@GroupCode = N'Gxx'` thành mã nhóm do giảng viên cấp, ví dụ `N'G07'`. Cả ba thành viên dùng cùng một mã trên **SQL Server riêng của từng người**. `GroupCode` là nhãn nhóm thảo luận, không thay thế MSSV và không tạo repo hay database dùng chung.
 3. Bỏ bôi đen, chạy cả file.
 
 Script in ba bảng kết quả:
@@ -22,7 +22,7 @@ Script in ba bảng kết quả:
 | `BEFORE_INCIDENT` | `SessionID`, `TypeName`, `SeatCount`, `MinPrice`, `MaxPrice` | Hiện trạng giá **trước** sự cố. Ghi số ghế VIP của suất 4 vào phiếu |
 | `SANDBOX_READY` | `SandboxRows`, `RowsAtBaseline` | Tổng số ghế trong sandbox của nhóm. Ghi `SandboxRows` vào phiếu |
 
-Verifier chạy cùng file (cùng mã nhóm) trên máy mình và đối chiếu ba bảng với Operator. Ghi vào nhật ký lab.
+Mỗi sinh viên tự chạy file trên máy mình, ghi ba bảng kết quả vào nhật ký cá nhân. Sau đó đối chiếu với bạn đóng vai Verifier/Operator; kết quả kiểm tra chéo chỉ là thông tin bổ sung. Chưa chạy được thì ghi `UNVERIFIED`, không dùng số liệu của bạn làm kết quả của mình.
 
 Chạy lại file này bất cứ lúc nào để **đưa sandbox về giá gốc**. Script chỉ làm mới dữ liệu sandbox của nhóm, không đụng bảng nguồn.
 
@@ -32,10 +32,10 @@ Thời gian: 5–10 phút.
 
 1. Mở `scripts/s01_2_incident_replay.sql`. File này **không cần sửa**: mã nhóm được lấy từ bước 1.
 2. Đọc phần đầu file: phiếu OPS-0412 yêu cầu gì, và câu lệnh của ca trực tối được viết thế nào.
-3. Trước khi chạy, nhóm ghi vào nhật ký: **dự đoán** `ActualAffectedRowCount` sẽ là bao nhiêu.
+3. Trước khi chạy, nhóm thảo luận và mỗi sinh viên ghi vào nhật ký cá nhân: **dự đoán** `ActualAffectedRowCount` sẽ là bao nhiêu.
 4. Chạy cả file. Script chạy câu lệnh trong một transaction, in kết quả, rồi `ROLLBACK`.
 
-Đọc ba bảng kết quả theo thứ tự và trả lời trong nhật ký:
+Mỗi sinh viên đọc ba bảng kết quả từ lần chạy trên máy mình theo thứ tự và tự trả lời trong nhật ký:
 
 | Bảng | Câu hỏi |
 | --- | --- |

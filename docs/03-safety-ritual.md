@@ -44,7 +44,7 @@ Ba lỗi hay gặp:
 
 ## 12. Ghi nhật ký
 
-Mỗi lần thay đổi dữ liệu, Scribe ghi một khối vào [nhật ký lab](../templates/lab_log.md) theo bốn bước trên, kèm thời điểm, database và quyết định. Bằng chứng không có tên database và thời điểm thì không dùng được làm minh chứng độc lập.
+Mỗi sinh viên tự ghi một khối cho mỗi lần mình thay đổi dữ liệu vào bản [nhật ký lab](../templates/lab_log.md) đã sao chép trong `MSSV_lab01/`, theo bốn bước trên, kèm thời điểm, database và quyết định. Scribe hỗ trợ ghi nhận thảo luận chung trên lớp; vai này không thay thế nhật ký cá nhân. Bằng chứng không có tên database và thời điểm thì không dùng được làm minh chứng độc lập.
 
 [Tiếp: Sandbox và sự cố](04-sandbox-and-incident.md)
 

@@ -16,7 +16,7 @@ Sau Lab01, bạn có thể:
 
 Giống Lab00: **SQL Server 2022 và VS Code chạy trên cùng một máy Windows x64**, kết nối qua `localhost` (profile **HQTCSDL-Local**). Học phần không có server dùng chung.
 
-Mỗi thành viên dựng `EventPassDB_Core` trên máy mình. Dữ liệu được sinh **tất định**, nên ba máy trong nhóm cho **cùng một kết quả**. Đây là công cụ kiểm chứng của nhóm: nếu số của hai người khác nhau, có ít nhất một người đang chạy sai database, sai script hoặc sai điều kiện.
+**Mỗi sinh viên nhận một repo riêng**, tự clone, dựng `EventPassDB_Core` trên máy mình và nộp bằng Git. Bài làm nằm trong `MSSV_lab01/` ở gốc repo cá nhân; thay `MSSV` bằng mã sinh viên, không dùng mã nhóm làm tên bài nộp. Dữ liệu được sinh **tất định**, nên ba máy trong nhóm cho **cùng một kết quả**. Đây là công cụ kiểm chứng của nhóm: nếu số của hai người khác nhau, có ít nhất một người đang chạy sai database, sai script hoặc sai điều kiện.
 
 ```text
 VS Code (MSSQL) ──localhost──► SQL Server 2022 ──► EventPassDB_Core
@@ -26,13 +26,17 @@ VS Code (MSSQL) ──localhost──► SQL Server 2022 ──► EventPassDB_C
 
 ## 3. Vai trò trong nhóm
 
-| Vai | Làm gì | Không làm gì |
-| --- | --- | --- |
-| **Operator** | Chạy script và câu lệnh của nhóm | Không tự `COMMIT` khi Verifier chưa xác nhận |
-| **Verifier** | Chạy lại độc lập trên máy mình, đối chiếu số dòng và kết quả trước khi nhóm quyết định | Không tin con số chỉ vì Operator đọc to |
-| **Scribe** | Ghi [nhật ký lab](../templates/lab_log.md): câu lệnh, thời điểm, số dòng, quyết định | Không điền số khi chưa có truy vấn tạo ra số đó |
+Các vai hỗ trợ **thảo luận và kiểm tra chéo trên lớp**, không chia nhiệm vụ nộp bài giữa ba người.
 
-Đổi vai giữa các nhiệm vụ nếu giảng viên yêu cầu. Cả ba người đều phải dựng được EventPassDB ở Phần 0.
+| Vai | Vai trò trong lượt thảo luận | Trách nhiệm cá nhân vẫn phải làm |
+| --- | --- | --- |
+| **Operator** | Trình bày cách chạy và quyết định COMMIT/ROLLBACK để nhóm cùng kiểm tra | Tự viết, chạy và lưu bài trong repo của mình |
+| **Verifier** | Đối chiếu điều kiện lọc, số dòng và kết quả từ lần chạy độc lập | Tự thực hiện đầy đủ mọi nhiệm vụ, không chỉ xem bài của Operator |
+| **Scribe** | Tóm tắt dự đoán và kết luận chung để nhóm trao đổi | Mỗi người tự ghi nhật ký và minh chứng của chính mình |
+
+Luân phiên vai giữa các nhiệm vụ. **Mỗi người đều phải hoàn thành Phần 0 và A–E**, tự giải thích kết quả, commit và push vào repo cá nhân. Nhóm được thảo luận truy vấn và dùng chung ý tưởng, nhưng không lấy kết quả chạy của người khác làm minh chứng của mình.
+
+`GroupCode` vẫn là mã nhóm thảo luận do giảng viên cấp (G + 2 chữ số). Các thành viên dùng cùng mã trên **các SQL Server cục bộ riêng biệt**; dữ liệu không được chia sẻ giữa máy. Họ tên, MSSV và GitHub username mới xác định người nộp bài.
 
 ## 4. Lộ trình trong Buổi 1
 

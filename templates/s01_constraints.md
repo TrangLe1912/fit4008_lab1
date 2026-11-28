@@ -1,4 +1,8 @@
-# Nhiệm vụ D — Ràng buộc · Nhóm `Gxx`
+# Nhiệm vụ D — Ràng buộc — Cá nhân
+
+Họ tên: …  · MSSV: …  · Lớp: …
+GitHub username: …  · Repo cá nhân được cấp: …
+Nhóm thảo luận / `GroupCode`: `Gxx` (chỉ là mã hoạt động trên lớp).
 
 Đề bài: [docs/07-constraints.md](../docs/07-constraints.md).
 

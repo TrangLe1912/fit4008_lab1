@@ -7,7 +7,7 @@ Thời gian: khoảng 15 phút. Mỗi thành viên làm trên máy mình.
 ## 6. Chuẩn bị
 
 1. Khởi động máy Windows x64 đã hoàn thành Lab00. Kiểm tra dịch vụ SQL Server đang chạy (Lab00, mục kiểm tra Services).
-2. Dùng Git clone **repo Lab01 được cấp cho nhóm trong Organization của lớp** ([cách nhận và clone](../README.md#tải-repo)), rồi mở thư mục repo trong VS Code.
+2. Dùng Git clone **repo Lab01 cá nhân được cấp trong Organization của lớp** ([cách nhận và clone](../README.md#tải-repo)), rồi mở thư mục repo trong VS Code.
 3. Kết nối **HQTCSDL-Local**. Khi mở một file `.sql`, chọn kết nối này nếu VS Code hỏi.
 
 Mỗi script bên dưới đã có sẵn dòng `USE` để chạy đúng database. Bạn **không cần** đổi database thủ công trong VS Code.
