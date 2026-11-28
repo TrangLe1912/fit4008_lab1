@@ -1,0 +1,36 @@
+[← Trang bắt đầu](../README.md)
+
+# Phần X. Xử lý lỗi thường gặp
+
+Lỗi kết nối, dịch vụ SQL Server, chứng chỉ, đăng nhập: xem [xử lý lỗi của Lab00](https://github.com/TrangLe1912/fit4008_lab0_set_up/blob/main/docs/10-troubleshooting.md). Bảng dưới chỉ gồm lỗi riêng của Lab01.
+
+## 27. Lỗi khi dựng EventPassDB
+
+| Hiện tượng | Nguyên nhân có thể | Cách xử lý |
+| --- | --- | --- |
+| `CREATE DATABASE permission denied` (262) | Tài khoản Windows chưa là quản trị SQL Server | Lab00, bước **Add Current User** khi cài. Báo CẦN HỖ TRỢ; không tự cài lại |
+| `Hãy chọn CSDL đích…` | Chạy 01/02 khi chưa có `EventPassDB_Core` | Chạy `00_create_database.sql` trước |
+| `Cannot open database "EventPassDB_Core"` (911/4060) | Chưa chạy 00, hoặc gõ sai tên | Chạy lại `00_create_database.sql` |
+| `CSDL đã có dữ liệu. Chạy lại 01…` | Chạy 02 lần thứ hai | Chạy `01` rồi `02` |
+| `Chưa có bảng. Hãy chạy 01…` | Bỏ qua bước 01 | Chạy `01` rồi `02` |
+| `99_verify` báo `T1` FAIL | Dữ liệu nạp đã lâu, mốc thời gian quá hạn | Chạy `01` → `02` → `99` |
+| `99_verify` báo mục khác FAIL ngay sau khi nạp | Script bị sửa, hoặc chạy một phần file | Tải lại repo, chạy lại `01` → `02` → `99`. Còn FAIL: báo CẦN HỖ TRỢ, gửi bảng kết quả |
+| Chữ tiếng Việt trong kết quả bị lỗi font | File bị lưu lại sai mã hóa | Không lưu đè file `.sql` bằng trình soạn thảo khác; tải lại repo |
+
+## 28. Lỗi khi làm sandbox và nhiệm vụ
+
+| Hiện tượng | Nguyên nhân có thể | Cách xử lý |
+| --- | --- | --- |
+| Lỗi 51000 `Hãy sửa @GroupCode…` | Chưa sửa `N'Gxx'` hoặc sai dạng (phải là G + 2 chữ số) | Sửa thành mã nhóm, ví dụ `N'G07'` |
+| Lỗi 51001 `Chưa có bảng EventPassDB` | Chưa làm Phần 0 | Làm [Phần 0](02-build-eventpass.md) |
+| Lỗi 51100/51101/51200/51300 `Chưa có sandbox` | Chạy s01_2, s01_3 hoặc bài C trước s01_1 | Chạy `s01_1_setup_sandbox.sql` trước |
+| Lỗi 51102 `Sandbox đang có giá đã bị đổi` | Đã COMMIT thay đổi trong sandbox trước đó | Chạy lại `s01_1_setup_sandbox.sql` |
+| `Invalid object name` (208) | Đang ở sai database, hoặc gõ sai tên bảng | `SELECT DB_NAME();` phải là `EventPassDB_Core`. Xem [sơ đồ bảng](11-eventpass-schema.md) |
+| Số liệu khác bạn cùng nhóm | Khác mã nhóm, sandbox của một người đã bị COMMIT, hoặc chạy một phần file | Cả hai chạy lại `s01_1` cùng mã nhóm rồi chạy lại từ đầu |
+| Câu lệnh treo, không trả kết quả | Một cửa sổ khác còn transaction chưa kết thúc | Ở cửa sổ đó chạy `SELECT @@TRANCOUNT;` rồi `ROLLBACK TRANSACTION;` nếu > 0 |
+| Chỉ thấy một bảng kết quả | VS Code chỉ hiện bảng đầu | Cuộn trong khung Results, hoặc mở tab **Messages** để xem thông báo |
+| Chạy xong không thấy gì thay đổi | Đang bôi đen một đoạn nên chỉ đoạn đó chạy | Bỏ bôi đen, chạy lại cả file |
+
+Nếu vẫn lỗi, gửi giảng viên: tên file đang chạy, số lỗi và thông báo đầy đủ, kết quả `SELECT DB_NAME(), @@VERSION;`. Che tên máy và tên tài khoản trong ảnh.
+
+[← Trang bắt đầu](../README.md)
