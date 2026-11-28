@@ -26,13 +26,24 @@ Trước khi bắt đầu, đọc [tổng quan và quy tắc lớp](docs/01-over
 
 **Lab00:** sinh viên clone [repo hướng dẫn cài đặt](https://github.com/TrangLe1912/fit4008_lab0_set_up) để chuẩn bị môi trường.
 
-**Lab01:** giảng viên phát repo qua **GitHub Organization của lớp**. Sinh viên nhận và làm bài trên repo được cấp cho nhóm.
+**Lab01:** giảng viên phát repo qua **GitHub Organization của lớp**. Sinh viên **bắt buộc dùng Git** để clone repo được cấp, lưu bài bằng commit và nộp bài bằng push lên chính repo đó.
 
-1. Mở link nhận Lab01 do giảng viên cung cấp và đăng nhập đúng tài khoản GitHub dùng cho học phần.
-2. Truy cập repo của nhóm trong GitHub Organization của lớp; kiểm tra đúng nhóm và quyền truy cập.
-3. Trong repo được cấp, chọn **Code → Download ZIP**, giải nén, rồi trong VS Code chọn **File → Open Folder** để mở thư mục lab. Nếu dùng Git, sao chép URL của **repo được cấp cho nhóm** để clone.
+1. Mở link nhận Lab01 do giảng viên cung cấp, đăng nhập đúng tài khoản GitHub dùng cho học phần và nhận repo theo hướng dẫn.
+2. Truy cập repo được cấp cho nhóm trong Organization của lớp, kiểm tra đúng nhóm và quyền truy cập.
+3. Chọn **Code → HTTPS**, sao chép URL repo của nhóm. Mở PowerShell tại thư mục muốn lưu bài, chạy:
 
-Link nhận bài sẽ được giảng viên thông báo khi phát Lab01.
+```powershell
+$RepoUrl = Read-Host "Dan URL HTTPS repo Lab01 duoc cap cho nhom"
+git clone "$RepoUrl" lab01
+cd lab01
+git remote -v
+```
+
+Kiểm tra `origin` trỏ đến **repo của nhóm trong Organization của lớp**. Nếu đúng, mở thư mục `lab01` bằng **File → Open Folder** trong VS Code. Mỗi thành viên clone repo của nhóm trên máy mình.
+
+**Không dùng Download ZIP để làm bài Lab01.** Link nhận bài sẽ được giảng viên thông báo khi phát lab. Repo `TrangLe1912/fit4008_lab1` là nguồn học liệu; bài nộp phải nằm trong repo được cấp cho nhóm.
+
+Quy trình: **Nhận repo → clone → làm bài → git add → git commit → git push → kiểm tra bài trên GitHub**. Xem [hướng dẫn nộp bài bằng Git](docs/09-submission.md) để tạo thư mục bài nộp, đồng bộ nhóm và xác nhận nộp thành công.
 
 ## Cấu trúc
 
@@ -45,7 +56,7 @@ docs/        hướng dẫn từng phần
 
 ## Hoàn thành Lab01
 
-Nộp thư mục `Gxx_lab01/` theo [hướng dẫn nộp bài](docs/09-submission.md). Tự kiểm bằng [checklist](templates/checklist.md). Gặp lỗi: xem [xử lý lỗi](docs/10-troubleshooting.md); chưa xử lý được thì báo giảng viên trạng thái **CẦN HỖ TRỢ** kèm thông báo lỗi.
+Nộp thư mục `Gxx_lab01/` bằng **commit và push lên nhánh `main` của repo được cấp cho nhóm trong Organization của lớp**, theo [hướng dẫn nộp bài bằng Git](docs/09-submission.md). Tự kiểm bằng [checklist](templates/checklist.md). Gặp lỗi: xem [xử lý lỗi](docs/10-troubleshooting.md); chưa xử lý được thì báo giảng viên trạng thái **CẦN HỖ TRỢ** kèm thông báo lỗi.
 
 [Sơ đồ bảng EventPassDB dùng trong lab](docs/11-eventpass-schema.md) · [Lịch sử thay đổi](CHANGELOG.md)
 
