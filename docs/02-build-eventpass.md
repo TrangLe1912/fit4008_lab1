@@ -35,7 +35,14 @@ Nếu có mục FAIL hoặc script báo lỗi, xem [xử lý lỗi](10-troublesh
 
 ## 9. Làm mới dữ liệu khi cần
 
-Chạy lại `01_schema_constraints.sql` rồi `02_seed_core.sql`, sau đó `99_verify.sql`. Bước 01 **xóa toàn bộ bảng và dữ liệu** của `EventPassDB_Core` (kể cả sandbox của Lab01). Chỉ làm khi giảng viên hướng dẫn hoặc khi `99_verify.sql` báo mục `T1` FAIL vì đã nạp từ nhiều tuần trước.
+Chỉ làm khi giảng viên hướng dẫn hoặc khi `99_verify.sql` báo mục `T1` FAIL vì đã nạp từ nhiều tuần trước. Bước 01 **xóa và tạo lại 14 bảng nguồn cùng toàn bộ dữ liệu trong các bảng đó** của `EventPassDB_Core`.
+
+1. Chạy `database/01_schema_constraints.sql`.
+2. Chạy `database/02_seed_core.sql`.
+3. Chạy `database/99_verify.sql`, xác nhận **22/22 mục PASS**.
+4. Nếu đã làm phần sandbox của Lab01, chạy lại `scripts/s01_1_setup_sandbox.sql` với đúng `@GroupCode` trước khi tiếp tục làm bài.
+
+Hai bảng `dbo.s01_LabConfig` và `dbo.s01_SessionSeats_Sandbox` **không bị xóa bởi bước 01**. Chạy lại `s01_1` sẽ sao chép dữ liệu nguồn mới vào sandbox của mã nhóm đang chọn và đưa giá sandbox về giá gốc. Nếu chưa làm phần sandbox, tiếp tục theo [thứ tự hoạt động](04-sandbox-and-incident.md); không cần tạo sandbox sớm.
 
 Không chạy lại `02_seed_core.sql` một mình: script sẽ dừng với thông báo "CSDL đã có dữ liệu".
 

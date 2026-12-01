@@ -15,7 +15,26 @@ Lỗi kết nối, dịch vụ SQL Server, chứng chỉ, đăng nhập: xem [x�
 | `Chưa có bảng. Hãy chạy 01…` | Bỏ qua bước 01 | Chạy `01` rồi `02` |
 | `99_verify` báo `T1` FAIL | Dữ liệu nạp đã lâu, mốc thời gian quá hạn | Chạy `01` → `02` → `99` |
 | `99_verify` báo mục khác FAIL ngay sau khi nạp | Script bị sửa, hoặc chạy một phần file | Tải lại repo, chạy lại `01` → `02` → `99`. Còn FAIL: báo CẦN HỖ TRỢ, gửi bảng kết quả |
-| Chữ tiếng Việt trong kết quả bị lỗi font | File bị lưu lại sai mã hóa | Không lưu đè file `.sql` bằng trình soạn thảo khác; tải lại repo |
+| Chữ tiếng Việt trong kết quả bị sai dấu | File lưu sai mã hóa, hoặc `sqlcmd`/terminal dùng code page không phù hợp | Giữ file `.sql` ở UTF-8. Nếu dùng `sqlcmd`, xem hướng dẫn ngay bên dưới; không lưu đè file gốc chỉ vì terminal hiển thị sai dấu. |
+
+Sau khi chạy lại `01` → `02` → `99` để làm mới dữ liệu nguồn, nếu đã tạo sandbox, cần chạy lại `scripts/s01_1_setup_sandbox.sql` với đúng `@GroupCode` trước khi làm tiếp. Xem [quy trình làm mới dữ liệu](02-build-eventpass.md#9-làm-mới-dữ-liệu-khi-cần).
+
+
+### Chạy bằng sqlcmd trên Windows (tùy chọn)
+
+Luồng chính của lab là mở file và chọn **Run Query** trong VS Code. Nếu tự dùng `sqlcmd` trên terminal, giữ file nguồn ở **UTF-8** và chỉ định `-f 65001` để đọc đúng mã hóa. Hiển thị tiếng Việt trên console còn phụ thuộc code page và font của terminal.
+
+Ví dụ kiểm tra CSDL **đã dựng xong**, chạy từ thư mục gốc repo Lab01 bằng Windows Authentication:
+
+```powershell
+chcp 65001
+sqlcmd -S "localhost" -E -f 65001 -b -i ".\database\99_verify.sql"
+```
+
+- Thay `localhost` bằng đúng server đã kết nối thành công ở Lab00; với named instance, ví dụ `-S "localhost\SQLEXPRESS"` hoặc `-S "localhost\SQL2022"`.
+- `-E` dùng tài khoản Windows hiện tại; `-b` trả mã lỗi khi SQL báo lỗi có mức độ nghiêm trọng lớn hơn 10.
+- Nếu kết nối báo lỗi chứng chỉ tự ký trên SQL Server cá nhân, có thể thêm `-C` cho kết nối local thử nghiệm, tương tự lựa chọn **Trust Server Certificate** trong Lab00.
+- Nếu chỉ terminal hiển thị sai dấu, kiểm tra code page và font trước. Nếu dữ liệu cũng sai dấu khi xem trong VS Code, báo giảng viên để kiểm tra cách nạp dữ liệu; làm mới dữ liệu theo mục 9 chỉ khi đã xác định cần thiết.
 
 ## 28. Lỗi khi làm sandbox và nhiệm vụ
 
